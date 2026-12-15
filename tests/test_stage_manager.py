@@ -1,6 +1,6 @@
 import os
 import pytest
-from src.stage_manager import load_stages, save_stages, add_stage, update_stage, delete_stage, view_stages, save_stages
+from src.stage_manager import load_stages, save_stages, add_stage, update_stage, delete_stage, view_stages
 
 def test_load_stages_file_not_found(tmp_path): # I'll figure out better names later
     # Test T01, Loading a non existent file safely returns an empty list
