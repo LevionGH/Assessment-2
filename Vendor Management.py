@@ -6,12 +6,12 @@ FILE_NAME = os.path.join(os.path.dirname(__file__), "vendor_list.csv")
 
 
 #csv column headings
-
 Fields = [
     "vendor_name",
     "vendor_ID",
     "vendor_product",
-    "vendor_location",
+    "vendor_preferred_contact",
+    "vendor_contact_info"
 ]
 
 def initialise_file():
@@ -40,7 +40,24 @@ def generate_ID(vendors):
     next_number = max(numbers, default = 0) + 1
     return f"V{next_number:03d}"
 def add_vendor():
-    pass # please fill in with code to add a vendor to the csv file
+    vendors = read_vendors()
+    id = generate_ID(vendors)
+    print(f"Vendor ID: {id}")
+    print("Enter the vendor's name.")
+    name = input(">>>   ").strip().title() # I personally prefer to handle string modification prior to use.
+    print(f"Enter {name}'s product.") # This methodology also lets me refer to them before saving.
+    product = input(">>>   ").strip().title()
+    print(f"What is {name}'s preferred contact method?")
+    method = input(">>>   ").strip().title()
+    print(f"And how do we reach {name}'s {method}?")
+    contact = input(">>>   ").strip()
+    vendor = {
+        "vendor_ID": id,
+        "vendor_name": name,
+        "vendor_product": product,
+        "vendor_preferred_contact": method,
+        "vendor_contact_info": contact
+    }
 
 def view_vendor():
     pass # please fill in with code to view a vendor from the csv file
